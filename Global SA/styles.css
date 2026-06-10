@@ -1,0 +1,320 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap');
+
+:root {
+    --negro-mate: #121212;
+    --azul-rey: #0b3d91;
+    --amarillo: #ffc300;
+    --blanco: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Outfit', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--negro-mate);
+    color: var(--blanco);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* HEADER */
+header {
+    background-color: var(--azul-rey);
+    padding: 40px 20px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    position: relative;
+    z-index: 10;
+}
+
+header h1 {
+    color: var(--amarillo);
+    font-size: 3rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* NAV */
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 35px;
+    background-color: var(--negro-mate);
+    padding: 20px;
+    border-bottom: 2px solid var(--amarillo);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+}
+
+nav a {
+    color: var(--blanco);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.05rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    position: relative;
+    padding: 6px 0;
+    transition: color 0.3s ease;
+}
+
+nav a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--amarillo);
+    transition: width 0.3s ease;
+}
+
+nav a:hover {
+    color: var(--amarillo);
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+/* HERO */
+.hero {
+    position: relative;
+    height: 65vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: url('https://images.unsplash.com/photo-1492724441997-5dc865305da7') no-repeat center center/cover;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(18, 18, 18, 0.5) 0%, rgba(18, 18, 18, 0.9) 100%);
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    padding: 0 20px;
+}
+
+.hero h2 {
+    color: var(--amarillo);
+    font-size: 3.2rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    text-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+    animation: fadeInUp 0.8s ease forwards;
+}
+
+.hero p {
+    color: var(--blanco);
+    font-size: 1.35rem;
+    font-weight: 300;
+    letter-spacing: 0.03em;
+    opacity: 0.9;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+    animation: fadeInUp 1s ease forwards;
+}
+
+/* SECCION ACORDEON */
+.acordeon-section {
+    padding: 80px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.acordeon-section h2 {
+    color: var(--amarillo);
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 45px;
+    position: relative;
+    display: inline-block;
+    padding-bottom: 10px;
+}
+
+.acordeon-section h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 25%;
+    width: 50%;
+    height: 3px;
+    background-color: var(--azul-rey);
+    border-radius: 2px;
+}
+
+.acordeon {
+    display: flex;
+    width: 100%;
+    height: 450px;
+    overflow: hidden;
+    border-radius: 12px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.panel {
+    flex: 1;
+    background-size: cover;
+    background-position: center;
+    transition: flex 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+    position: relative;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.panel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(18, 18, 18, 0.95) 0%, rgba(18, 18, 18, 0.2) 60%, rgba(18, 18, 18, 0) 100%);
+    transition: opacity 0.5s ease;
+    z-index: 1;
+}
+
+.panel::after {
+    content: attr(data-title);
+    position: absolute;
+    bottom: 30px;
+    left: 30px;
+    color: var(--blanco);
+    background-color: var(--azul-rey);
+    border: 1.5px solid var(--amarillo);
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: all 0.4s ease;
+    z-index: 2;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+}
+
+.panel:hover {
+    flex: 4;
+}
+
+.panel:hover::before {
+    background: linear-gradient(to top, rgba(11, 61, 145, 0.85) 0%, rgba(18, 18, 18, 0.1) 60%, rgba(18, 18, 18, 0) 100%);
+}
+
+.panel:hover::after {
+    background-color: var(--amarillo);
+    color: var(--negro-mate);
+    border-color: var(--azul-rey);
+    transform: translateY(-5px);
+    box-shadow: 0 6px 20px rgba(255, 195, 0, 0.5);
+}
+
+/* FOOTER */
+footer {
+    background-color: var(--azul-rey);
+    color: var(--blanco);
+    text-align: center;
+    padding: 30px 20px;
+    margin-top: 60px;
+    border-top: 2px solid var(--amarillo);
+    font-size: 0.95rem;
+    letter-spacing: 0.05em;
+}
+
+/* ANIMATIONS */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    header {
+        padding: 30px 15px;
+    }
+    
+    header h1 {
+        font-size: 2.3rem;
+    }
+
+    nav {
+        gap: 15px;
+        padding: 15px 10px;
+    }
+
+    nav a {
+        font-size: 0.9rem;
+        letter-spacing: 0.02em;
+    }
+
+    .hero {
+        height: 50vh;
+    }
+
+    .hero h2 {
+        font-size: 2.2rem;
+    }
+
+    .hero p {
+        font-size: 1.1rem;
+    }
+
+    .acordeon-section {
+        padding: 50px 15px;
+    }
+
+    .acordeon-section h2 {
+        font-size: 1.8rem;
+        margin-bottom: 35px;
+    }
+
+    .acordeon {
+        flex-direction: column;
+        height: 700px;
+    }
+
+    .panel {
+        height: 175px;
+        flex: 1;
+    }
+
+    .panel::after {
+        bottom: 20px;
+        left: 20px;
+        padding: 8px 16px;
+        font-size: 0.95rem;
+    }
+
+    .panel:hover {
+        flex: 2;
+    }
+}
